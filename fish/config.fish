@@ -2,7 +2,7 @@ if status is-interactive
 # Commands to run in interactive sessions can go here
 end
 
-fish_add_path -p $HOME/.local/bin $HOME/neovim/bin $HOME/go/bin $HOME/.cargo/bin $HOME/tools/misc-scripts
+fish_add_path -p $HOME/.local/bin $HOME/neovim/bin $HOME/go/bin $HOME/.cargo/bin $HOME/tools/misc-scripts $HOME/tools/ai
 
 # Aliases
 alias l "ls -a"

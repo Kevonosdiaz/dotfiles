@@ -69,6 +69,12 @@ input {
     // focus-follows-mouse max-scroll-amount="0%"
 }
 
+output "Technical Concepts Ltd Beyond TV 0x00010000" {
+    mode "3840x2160@120.000"
+    scale 2.00
+    transform "normal"
+}
+
 // You can configure outputs by their name, which you can find
 // by running `niri msg outputs` while inside a niri instance.
 // The built-in laptop monitor is usually called "eDP-1".
@@ -154,7 +160,8 @@ layout {
     // preset-window-heights { }
 
     // You can change the default width of the new windows.
-    default-column-width { proportion 0.5; }
+    // default-column-width { proportion 0.5; }
+    default-column-width { proportion 1.0; }
     // If you leave the brackets empty, the windows themselves will decide their initial width.
     // default-column-width {}
 
@@ -272,6 +279,8 @@ spawn-sh-at-startup "wl-paste --watch cliphist store"
 spawn-at-startup "mpdscribble"
 spawn-at-startup "mpd"
 spawn-at-startup "sunsetr"
+spawn-sh-at-startup "llama-server --models-preset ~/tools/ai/models.ini --port 9931 --mcp-servers-config ~/tools/ai/mcp.json --webui-mcp-proxy --api-key-file ~/tools/ai/api-keys.txt"
+spawn-sh-at-startup "/home/shared/PolyStrata/start-polystrata.sh"
 
 // Wallpaper
 // spawn-sh-at-startup "swaybg -o HDMI-A-1 --image ~/Pictures/Wallpaper/Arknights/Arknights1stAnniv.jpg --mode fill -o DP-2 --image ~/Pictures/Wallpaper/Arknights/mizuki1440.jpg --mode fill"
@@ -348,11 +357,11 @@ binds {
     Mod+Shift+Escape { spawn-sh "swaylock -f -c 000000 && systemctl suspend"; }
     Mod+Shift+C { spawn "qtcreator"; }
 
-    // Mod+Shift+T { spawn "todoist"; }
-    Mod+Shift+T { spawn "super-productivity"; }
+    Mod+Shift+T { spawn "todoist"; }
     Mod+Ctrl+T { spawn "thunderbird"; }
     Mod+S { spawn-sh "wezterm -e rmpc"; }
     Mod+Shift+V { spawn "pavucontrol-qt"; }
+    Mod+Shift+A allow-when-locked=true hotkey-overlay-title="Toggle Audio Output: IEMs / TV" { spawn "~/.local/bin/audio-toggle"; }
 
     // Swap two columns to the right side of current window
     Mod+Tab {

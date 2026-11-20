@@ -78,6 +78,7 @@ window-rule {
 window-rule {
     match app-id=r#"^steam_app_.*"#
     open-on-output "DP-2"
+    default-column-width { proportion 1.0; }
     open-fullscreen true
 }
 
@@ -100,6 +101,18 @@ window-rule {
 }
 
 window-rule {
+    match title="Wuthering Waves"
+    open-on-output "DP-2"
+    open-fullscreen true
+}
+
+window-rule {
+    match app-id="client-win64-shipping.exe"
+    open-on-output "DP-2"
+    open-fullscreen true
+}
+
+window-rule {
     match app-id="pavucontrol-qt"
     open-floating true
     opacity 0.8
@@ -113,4 +126,9 @@ window-rule {
     opacity 1.0
     // default-column-width { proportion 0.4; }
     // default-window-height { fixed 960; }
+}
+
+window-rule {
+    match app-id="explorer.exe"
+    default-column-width { proportion 1.0; }
 }
