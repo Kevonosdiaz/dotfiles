@@ -2,7 +2,7 @@
 local wezterm = require("wezterm")
 
 -- This will hold the configuration.
-local smart_splits = wezterm.plugin.require("https://github.com/mrjones2014/smart-splits.nvim")
+local smart_splits = wezterm.plugin.require('https://github.com/smart-splits-nvim/backend-wezterm')
 local config = wezterm.config_builder()
 
 -- This is where you actually apply your config choices.

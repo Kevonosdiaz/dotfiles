@@ -2,7 +2,6 @@ font=Jetbrains Mono Nerd Font 14
 format=<b>%a ⏵</b> %s\n%b
 sort=-time
 layer=overlay
-background-color=#1E1D2F
 progress-color=over #302D41
 background-color=#2e3440
 width=400
@@ -31,6 +30,6 @@ default-timeout=4000
 border-color=#bf616a
 default-timeout=0
 
-[app-name=Crash Reporting System]
+[app-name="Crash Reporting System"]
 default-timeout=0
 invisible=1
