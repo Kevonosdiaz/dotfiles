@@ -73,6 +73,7 @@ output "Technical Concepts Ltd Beyond TV 0x00010000" {
     mode "3840x2160@120.000"
     scale 2.00
     transform "normal"
+    position x=0 y=0
 }
 
 // You can configure outputs by their name, which you can find
@@ -110,7 +111,7 @@ output "DP-3" {
     // so to put another output directly adjacent to it on the right, set its x to 1920.
     // If the position is unset or results in an overlap, the output is instead placed
     // automatically.
-    position x=0 y=0
+    position x=1920 y=0
 }
 
 output "DP-2" {
@@ -119,7 +120,7 @@ output "DP-2" {
     variable-refresh-rate
     scale 1.25
     transform "normal"
-    position x=1920 y=0
+    position x=3840 y=0
 }
 
 output "eDP-1" {
@@ -648,8 +649,14 @@ binds {
 
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
-    Mod+Shift+P { power-off-monitors; }
+    // Mod+Shift+P { power-off-monitors; }
 
-    // Toggle side monitor, checks if disabled to turn on, otherwise turn off
+    // Toggle TV, checks if disabled to turn on, otherwise turn off
     Mod+P { spawn-sh "niri msg outputs | rg -A 1 HDMI-A-1 | rg -q Disabled && niri msg output HDMI-A-1 on || niri msg output HDMI-A-1 off"; }
+
+    // Toggle side monitor
+    Mod+Shift+P { spawn-sh "niri msg outputs | rg -A 1 DP-3 | rg -q Disabled && niri msg output DP-3 on || niri msg output DP-3 off"; }
+
+    // Toggle main monitor
+    Mod+Ctrl+P { spawn-sh "niri msg outputs | rg -A 1 DP-2 | rg -q Disabled && niri msg output DP-2 on || niri msg output DP-2 off"; }
 }
