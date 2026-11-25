@@ -267,14 +267,16 @@ spawn-at-startup "systemctl" "--user" "import-environment" "WAYLAND_DISPLAY" "XD
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
+// Polkit authentication agent: shows the password prompt for pkexec apps (Timeshift, GParted, etc.)
+spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
 spawn-sh-at-startup "syncthing --no-browser"
 spawn-at-startup "nm-applet"
 spawn-sh-at-startup "wl-paste --watch cliphist store"
+spawn-sh-at-startup "swayidle -w"
 spawn-at-startup "mpdscribble"
 spawn-at-startup "mpd"
 spawn-at-startup "sunsetr"
 spawn-sh-at-startup "llama-server --models-preset ~/tools/ai/models.ini --port 9931"
-// spawn-at-startup "super-productivity"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -341,10 +343,10 @@ binds {
     Mod+Return hotkey-overlay-title="Open a Terminal: wezterm" { spawn "wezterm"; }
     Mod+R hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Mod+Shift+F hotkey-overlay-title="Run browser: Firefox" { spawn "firefox"; }
-    Mod+Escape hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Mod+Escape hotkey-overlay-title="Lock the Screen: swaylock" { spawn-sh "swaylock -f && niri msg action power-off-monitors"; }
     Mod+E hotkey-overlay-title="Run file editor: thunar" { spawn "thunar"; }
 
-    Mod+Shift+Escape { spawn-sh "swaylock -f -c 000000 && systemctl suspend"; }
+    Mod+Shift+Escape { spawn-sh "systemctl suspend"; }
     Mod+Shift+C { spawn "qtcreator"; }
     Mod+Z { spawn "zeal"; }
 
