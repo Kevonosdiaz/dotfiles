@@ -120,6 +120,10 @@ output "eDP-1" {
     transform "normal"
 }
 
+output "HDMI-A-1" {
+    off
+}
+
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Layout
