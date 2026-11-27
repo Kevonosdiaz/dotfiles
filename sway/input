@@ -9,7 +9,7 @@ input "type:touchpad" {
 input type:pointer scroll_factor 1.0
 
 input * {
-    repeat_rate 50
+    repeat_rate 35
     repeat_delay 350
     accel_profile "flat" # No mouse acceleration
 }

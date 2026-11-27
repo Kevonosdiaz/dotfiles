@@ -70,6 +70,7 @@ input {
 }
 
 output "Technical Concepts Ltd Beyond TV 0x00010000" {
+    off
     mode "3840x2160@120.000"
     scale 2.00
     transform "normal"
@@ -284,6 +285,10 @@ spawn-at-startup "mpd"
 // spawn-at-startup "sunsetr"
 spawn-sh-at-startup "llama-server --models-preset ~/tools/ai/models.ini --port 9931 --mcp-servers-config ~/tools/ai/mcp.json --webui-mcp-proxy --api-key-file ~/tools/ai/api-keys.txt"
 spawn-sh-at-startup "/home/shared/PolyStrata/start-polystrata.sh"
+
+// Idle: lock at 30 min, monitors off 5 minutes later
+spawn-at-startup "swayidle" "-w" "timeout" "1800" "swaylock -f" "timeout" "2100" "niri msg action power-off-monitors" "before-sleep" "swaylock -f"
+spawn-at-startup "wayland-pipewire-idle-inhibit"
 
 // Wallpaper
 // spawn-sh-at-startup "swaybg -o HDMI-A-1 --image ~/Pictures/Wallpaper/Arknights/Arknights1stAnniv.jpg --mode fill -o DP-2 --image ~/Pictures/Wallpaper/Arknights/mizuki1440.jpg --mode fill"

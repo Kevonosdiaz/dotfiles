@@ -42,13 +42,15 @@ exec XDG_MENU_PREFIX=arch- kbuildsycoca6
 
 exec swayidle -w \
          timeout 1800 'swaylock -f -c 000000' \
-         timeout 3600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+         timeout 2100 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
          timeout 7200 'systemctl suspend' \
          before-sleep 'swaylock -f -c 000000'
+# Blocks idle while audio plays (games, videos, music)
+exec wayland-pipewire-idle-inhibit
 #
-# This will lock your screen after 300 seconds of inactivity, then turn off
-# your displays after another 300 seconds, and turn your screens back on when
-# resumed. It will also lock your screen before your computer goes to sleep.
+# Lock after 15 min of inactivity, turn the displays off a minute later, and
+# turn them back on when resumed. No auto-suspend, so llama-server and
+# PolyStrata stay reachable; $mod+Shift+Escape still suspends manually.
 
 set $lock 'swaylock -f'
 bindswitch --reload --locked lid:on exec $lock
@@ -61,6 +63,8 @@ set $tv "HDMI-A-1"
 set $left-mon "DP-3"
 set $center-mon "DP-2"
 output 'Technical Concepts Ltd Beyond TV 0x00010000' pos 0 0 mode 3840x2160@120.00Hz scale 2 render_bit_depth 10 adaptive_sync on hdr off
+# TV off by default
+output 'Technical Concepts Ltd Beyond TV 0x00010000' disable
 output $left-mon pos 1920 0 mode 1920x1080@143.855Hz 
 output $center-mon pos 3840 0 mode 2560x1440@359.999Hz scale 1.25 render_bit_depth 10 adaptive_sync on hdr off
 
@@ -71,7 +75,8 @@ bindsym $mod+Shift+y exec swaymsg "output DP-2 hdr toggle"
 bindsym $mod+Shift+u exec swaymsg "output 'Technical Concepts Ltd Beyond TV 0x00010000' hdr toggle"
 
 # Toggle off TV, side monitor, main monitor
-bindsym $mod+p exec swaymsg "output HDMI-A-1 toggle"
+# By identifier: the identifier config's `disable` above would override a toggle by name
+bindsym $mod+p exec swaymsg "output 'Technical Concepts Ltd Beyond TV 0x00010000' toggle"
 bindsym $mod+Shift+p exec swaymsg "output DP-3 toggle"
 bindsym $mod+Ctrl+p exec swaymsg "output DP-2 toggle"
 
