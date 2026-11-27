@@ -93,7 +93,7 @@ output "DP-3" {
     // If the mode is omitted altogether or is invalid, niri will pick one automatically.
     // Run `niri msg outputs` while inside a niri instance to list all outputs and their modes.
     mode "1920x1080@143.855"
-    variable-refresh-rate
+    // variable-refresh-rate
 
     // You can use integer or fractional scale, for example use 1.5 for 150% scale.
     scale 1
@@ -281,7 +281,7 @@ spawn-at-startup "nm-applet"
 spawn-sh-at-startup "wl-paste --watch cliphist store"
 spawn-at-startup "mpdscribble"
 spawn-at-startup "mpd"
-spawn-at-startup "sunsetr"
+// spawn-at-startup "sunsetr"
 spawn-sh-at-startup "llama-server --models-preset ~/tools/ai/models.ini --port 9931 --mcp-servers-config ~/tools/ai/mcp.json --webui-mcp-proxy --api-key-file ~/tools/ai/api-keys.txt"
 spawn-sh-at-startup "/home/shared/PolyStrata/start-polystrata.sh"
 
@@ -365,6 +365,7 @@ binds {
     Mod+S { spawn-sh "wezterm -e rmpc"; }
     Mod+Shift+V { spawn "pavucontrol-qt"; }
     Mod+Shift+A allow-when-locked=true hotkey-overlay-title="Toggle Audio Output: IEMs / TV" { spawn "~/.local/bin/audio-toggle"; }
+    Mod+G hotkey-overlay-title="Toggle Steam Big Picture on TV (gamescope)" { spawn "~/.local/bin/tv-bigpicture"; }
 
     // Swap two columns to the right side of current window
     Mod+Tab {

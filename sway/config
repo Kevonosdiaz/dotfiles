@@ -26,22 +26,19 @@ set $file thunar
 # Assign workspaces for specific apps
 assign [class="steam_proton"] 2
 assign [class="steam"] 7
-# assign [class="discord"] 5
 assign [class="Spotify"] 3
 exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 # exec gnome-keyring-daemon --start --components=pkcs11,secrets,ssh
 # exec --no-startup-id /usr/lib/pam_kwallet_init
 exec nm-applet
-# exec sunsetr
 exec syncthing --no-browser
-# exec /usr/bin/emacs --daemon
+exec llama-server --models-preset ~/tools/ai/models.ini --port 9931 --mcp-servers-config ~/tools/ai/mcp.json --webui-mcp-proxy --api-key-file ~/tools/ai/api-keys.txt
+exec /home/shared/PolyStrata/start-polystrata.sh
 exec wl-paste --watch cliphist store
-exec_always mpdscribble
-exec_always mpd
-exec_always autotiling
-exec_always XDG_MENU_PREFIX=arch- kbuildsycoca6
-
-exec export WLR_RENDERER=vulkan
+exec mpdscribble
+exec mpd
+exec autotiling
+exec XDG_MENU_PREFIX=arch- kbuildsycoca6
 
 exec swayidle -w \
          timeout 1800 'swaylock -f -c 000000' \
@@ -60,18 +57,23 @@ bindsym $mod+Shift+Escape exec swaylock -f -c 000000 && systemctl suspend
 
 
 # Desktop Setup
+set $tv "HDMI-A-1"
+set $left-mon "DP-3"
 set $center-mon "DP-2"
-set $left-mon "HDMI-A-1"
-output HDMI-A-1 pos 0 0 mode 1920x1080@143.998Hz 
-output 'Technical Concepts Ltd Beyond TV 0x00010000' mode 3840x2160@120.00Hz scale 2 render_bit_depth 10 adaptive_sync on hdr off
-output DP-2 pos 1920 0 mode 2560x1440@359.999Hz scale 1.25 render_bit_depth 10 adaptive_sync on hdr off
+output 'Technical Concepts Ltd Beyond TV 0x00010000' pos 0 0 mode 3840x2160@120.00Hz scale 2 render_bit_depth 10 adaptive_sync on hdr off
+output $left-mon pos 1920 0 mode 1920x1080@143.855Hz 
+output $center-mon pos 3840 0 mode 2560x1440@359.999Hz scale 1.25 render_bit_depth 10 adaptive_sync on hdr off
+
+output $center-mon bg ~/Pictures/Wallpaper/Arknights/mizuki1440.jpg fill
 
 # HDR toggles for each monitor
-bindsym $mod+Shift+y exec "swaymsg output DP-2 hdr toggle"
-bindsym $mod+Shift+u exec "swaymsg output HDMI-A-1 hdr toggle"
+bindsym $mod+Shift+y exec swaymsg "output DP-2 hdr toggle"
+bindsym $mod+Shift+u exec swaymsg "output 'Technical Concepts Ltd Beyond TV 0x00010000' hdr toggle"
 
-# Toggle off side monitor for just center monitor
+# Toggle off TV, side monitor, main monitor
 bindsym $mod+p exec swaymsg "output HDMI-A-1 toggle"
+bindsym $mod+Shift+p exec swaymsg "output DP-3 toggle"
+bindsym $mod+Ctrl+p exec swaymsg "output DP-2 toggle"
 
 # You can get the names of your inputs by running: swaymsg -t get_inputs
 # Read `man 5 sway-input` for more information about this section.
@@ -84,25 +86,25 @@ bindsym $mod+p exec swaymsg "output HDMI-A-1 toggle"
     bindsym $mod+Return exec $term
     # bindsym $mod+Shift+Return exec $term --class="float"
     bindsym $mod+Shift+Return exec kitty
-    bindsym $mod+f exec $browser
+    bindsym $mod+Shift+f exec $browser
     bindsym $mod+c exec $editor
     bindsym $mod+e exec $file
     bindsym $mod+s exec wezterm -e rmpc
     bindsym $mod+Shift+b exec blueman-manager
     bindsym $mod+Shift+v exec pavucontrol-qt
     # bindsym $mod+t exec ~/Applications/Todoist*
-    bindsym $mod+t exec todoist
+    bindsym $mod+Shift+t exec todoist
     bindsym $mod+Shift+s exec waytator
+
+    # TV: toggle audio between IEMs and TV, and Steam Big Picture on the TV (HDR)
+    bindsym --locked $mod+Shift+a exec ~/.local/bin/audio-toggle
+    bindsym $mod+g exec ~/.local/bin/tv-bigpicture
 
     # Kill focused window
     bindsym $mod+w kill
 
     # Toggle waybar
     bindsym $mod+n exec killall -SIGUSR1 waybar
-
-    # Development shortcuts
-    bindsym $mod+Shift+grave exec "/usr/bin/cmake --build /home/kevon/repos/audio-player/build/Desktop-Debug --target all"
-    bindsym $mod+grave exec "/usr/bin/cmake --build /home/kevon/repos/audio-player/build/Desktop-Debug --target all && /home/kevon/repos/audio-player/build/Desktop-Debug/audio-player"
 
     # Start your launcher
     bindsym $mod+r exec $menu

@@ -84,7 +84,8 @@ window-rule {
 
 window-rule {
     match app-id="gamescope"
-    open-on-output "DP-2"
+    // No fixed output: gamescope opens on the focused monitor, so
+    // tv-bigpicture (Mod+G) lands on the TV and desk launches stay on DP-2.
     open-fullscreen true
 }
 
