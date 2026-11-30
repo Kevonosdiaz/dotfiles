@@ -2,7 +2,7 @@
 local wezterm = require("wezterm")
 
 -- This will hold the configuration.
-local smart_splits = wezterm.plugin.require('https://github.com/smart-splits-nvim/backend-wezterm')
+local smart_splits = wezterm.plugin.require("https://github.com/smart-splits-nvim/backend-wezterm")
 local config = wezterm.config_builder()
 
 -- This is where you actually apply your config choices.
@@ -21,7 +21,7 @@ config.harfbuzz_features = { "calt=0", "clig=0", "liga=0" } -- Disable font liga
 
 config.enable_scroll_bar = true
 config.default_prog = { "bash" }
-config.enable_wayland = true
+config.enable_wayland = false
 config.front_end = "OpenGL"
 
 config.use_fancy_tab_bar = false

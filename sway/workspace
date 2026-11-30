@@ -33,5 +33,5 @@ workspace 5 output $left-mon
 workspace 6 output $center-mon
 workspace 7 output $left-mon
 workspace 8 output $center-mon
-workspace 9 output $left-mon
-workspace 10 output $center-mon
+workspace 9 output $tv $left-mon
+workspace 10 output $tv $center-mon
