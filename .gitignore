@@ -1,2 +1,3 @@
 mpv/shaders/cache/*
 fish_variables
+systemd/user/*.wants/

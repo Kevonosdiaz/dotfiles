@@ -15,6 +15,7 @@ for_window [class="feh"] floating enable
 for_window [class=".*"] inhibit_idle fullscreen
 for_window [app_id=".*"] inhibit_idle fullscreen
 for_window [class="gamescope"] inhibit_idle focus
+# for_window [class="steam_app*"] inhibit_idle fullscreen
 # Nested gamescope (tv-bigpicture) is a native Wayland window, so match app_id too;
 # controller input doesn't count as activity for swayidle.
 for_window [app_id="gamescope"] inhibit_idle focus
