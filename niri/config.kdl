@@ -359,10 +359,13 @@ binds {
     Mod+Return hotkey-overlay-title="Open a Terminal: wezterm" { spawn "wezterm"; }
     Mod+R hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Mod+Shift+F hotkey-overlay-title="Run browser: Firefox" { spawn "firefox"; }
-    Mod+Escape hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Mod+Escape hotkey-overlay-title="Lock the Screen: swaylock" { spawn-sh "swaylock -f && niri msg action power-off-monitors"; }
     Mod+E hotkey-overlay-title="Run file editor: thunar" { spawn "thunar"; }
 
-    Mod+Shift+Escape { spawn-sh "swaylock -f -c 000000 && systemctl suspend"; }
+    // Spawn floating Neovim scratchpad buffer
+    Mod+I { spawn-sh "wezterm start --always-new-process --class scratchpad -- nvim ~/shared/scratch.md"; }
+
+    Mod+Shift+Escape { spawn-sh "systemctl suspend"; }
     Mod+Shift+C { spawn "qtcreator"; }
 
     Mod+Shift+T { spawn "todoist"; }
@@ -481,10 +484,10 @@ binds {
 
     Mod+Page_Down      { focus-workspace-down; }
     Mod+Page_Up        { focus-workspace-up; }
-    Mod+U              { focus-workspace-down; }
-    Mod+I              { focus-workspace-up; }
-    Mod+Shift+J        { focus-workspace-down; }
-    Mod+Shift+K        { focus-workspace-up; }
+    // Mod+U              { focus-workspace-down; }
+    // Mod+I              { focus-workspace-up; }
+    Mod+Shift+J        { focus-window-or-workspace-down; }
+    Mod+Shift+K        { focus-window-or-workspace-up; }
     Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
     Mod+Ctrl+Page_Up   { move-column-to-workspace-up; }
     Mod+Ctrl+U         { move-column-to-workspace-down; }
