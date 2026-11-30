@@ -1,0 +1,10 @@
+[Unit]
+Description=Fire chores reminder at 2:30pm, M/T/W
+
+[Timer]
+OnCalendar=Mon..Wed 14:30
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

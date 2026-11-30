@@ -1,0 +1,6 @@
+[Unit]
+Description=Chores reminder
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/notify-send -u critical -a "Reminder" "Chores" "Time to do the dishes!"
