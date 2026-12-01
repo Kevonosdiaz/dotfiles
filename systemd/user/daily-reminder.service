@@ -1,6 +1,0 @@
-[Unit]
-Description=Daily bedtime reminder
-
-[Service]
-Type=oneshot
-ExecStart=/usr/bin/notify-send -u critical -a "Reminder" "Bedtime" "Time to wind down!"

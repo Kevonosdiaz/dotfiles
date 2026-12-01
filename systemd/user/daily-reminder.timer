@@ -1,9 +1,0 @@
-[Unit]
-Description=Fire daily reminder at 11:45pm
-
-[Timer]
-OnCalendar=*-*-* 23:45
-AccuracySec=1s
-
-[Install]
-WantedBy=timers.target

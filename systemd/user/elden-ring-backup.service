@@ -1,7 +1,0 @@
-[Unit]
-Description=Rotating 12 Elden Ring save backups
-OnFailure=notify-failure@%n.service
-
-[Service]
-Type=oneshot
-ExecStart=%h/dotfiles/scripts/elden-ring-backup.sh
