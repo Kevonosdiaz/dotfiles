@@ -1,6 +1,6 @@
-timeout 240  'brightnessctl -s set 10%'  resume 'brightnessctl -r'   # dim at 4 min
-timeout 300  'swaylock -f'                                           # lock at 5 min
-timeout 330  'niri msg action power-off-monitors'                    # screen off at 5.5 min
-timeout 900  'systemd-ac-power || systemctl suspend'                 # suspend at 15 min, battery only
+timeout 540  'brightnessctl -s set 10%'  resume 'brightnessctl -r'   # dim
+timeout 600  'swaylock -f'                                           # lock
+timeout 660  'niri msg action power-off-monitors'                    # screen off
+timeout 1200  'systemd-ac-power || systemctl suspend'                 # suspend, battery only
 before-sleep 'swaylock -f'                                           # lock before any suspend: lid close, Mod+Shift+Esc
 lock         'swaylock -f'
