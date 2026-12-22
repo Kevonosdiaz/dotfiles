@@ -1,0 +1,32 @@
+# Sugar Candy overrides, installed to /usr/share/sddm/themes/sugar-candy/theme.conf.user
+# Only keys set here override the theme's theme.conf. Colours: Catppuccin Macchiato.
+
+[General]
+# Absolute path, or relative to the theme dir. Must be readable by the sddm user,
+# so not inside /home — install-sddm.sh copies sddm/background.* there if present.
+Background="Backgrounds/Mountain.jpg"
+DimBackgroundImage="0.2"
+ScaleImageCropped="true"
+
+FullBlur="false"
+PartialBlur="true"
+BlurRadius="80"
+HaveFormBackground="false"
+FormPosition="left"
+
+MainColor="#cad3f5"
+AccentColor="#b7bdf8"
+BackgroundColor="#24273a"
+OverrideLoginButtonTextColor="#24273a"
+RoundCorners="12"
+
+Font="Noto Sans"
+FontSize=""
+
+ForceLastUser="true"
+ForcePasswordFocus="true"
+ForceHideVirtualKeyboardButton="true"
+
+HourFormat="HH:mm"
+DateFormat="dddd, d MMMM"
+HeaderText="Welcome!"
