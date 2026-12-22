@@ -106,7 +106,7 @@ bindsym $mod+Ctrl+p exec swaymsg "output DP-2 toggle"
     bindsym $mod+g exec ~/.local/bin/tv-bigpicture
 
     # Open scratchpad notes in Neovim
-    bindsym $mod+i exec wezterm start --always-new-process --class scratchpad -- nvim ~/shared/scratch.md
+    bindsym $mod+i exec wezterm start --always-new-process --class scratchpad -- nvim ~/scratchpad/scratch.md
 
     # Kill focused window
     bindsym $mod+w kill
