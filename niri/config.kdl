@@ -286,8 +286,8 @@ spawn-at-startup "mpd"
 spawn-sh-at-startup "llama-server --models-preset ~/tools/ai/models.ini --port 9931 --mcp-servers-config ~/tools/ai/mcp.json --webui-mcp-proxy --api-key-file ~/tools/ai/api-keys.txt"
 spawn-sh-at-startup "/home/shared/PolyStrata/start-polystrata.sh"
 
-// Idle: lock at 30 min, monitors off 5 minutes later
-spawn-at-startup "swayidle" "-w" "timeout" "1800" "swaylock -f" "timeout" "2100" "niri msg action power-off-monitors" "before-sleep" "swaylock -f"
+// Idle: lock at 60 min, monitors off later
+spawn-at-startup "swayidle" "-w" "timeout" "3600" "swaylock -f" "timeout" "10800" "niri msg action power-off-monitors" "before-sleep" "swaylock -f"
 spawn-at-startup "wayland-pipewire-idle-inhibit"
 
 // Wallpaper
